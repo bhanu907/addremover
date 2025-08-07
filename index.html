@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .hidden { display: none; }
+    .video-block {
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: fit-content;
+    }
+    iframe {
+      display: none;
+      margin-top: 10px;
+    }
+    .video-section {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="auth-container">
+    <h2>Study Buddy</h2>
+    <form id="auth-form">
+      <input type="text" id="name" placeholder="Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="password" id="password" placeholder="Password" required />
+      <button type="submit">Login / Signup</button>
+    </form>
+  </div>
+
+  <div class="home hidden" id="home-page">
+    <h2>Welcome to Study Buddy</h2>
+    <button onclick="logout()">Logout</button>
+
+    <div class="video-toggle">
+      <button onclick="addVideoField()">➕ Add Video</button>
+    </div>
+
+    <div class="video-section" id="videoContainer">
+      <!-- Video blocks are dynamically added here -->
+    </div>
+
+    <div class="notes-section">
+      <h3>Your Notes</h3>
+      <textarea id="notes" placeholder="Start typing your notes..."></textarea>
+      <button onclick="clearNotes()">Clear Notes</button>
+    </div>
+
+    <div class="quotes-section">
+      <h3>Motivational Quote</h3>
+      <p id="quote-text"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
